@@ -34,6 +34,7 @@ The server provides calendar management tools that LLMs can use for calendar ope
 - `create-events` - Create multiple events in one call with shared defaults
 - `update-event` - Update existing events (accepts `eventLabelId`; empty string removes the label)
 - `delete-event` - Delete events
+- `create-calendar` - Create a new secondary calendar
 - `respond-to-event` - Accept, decline, or tentatively accept event invitations
 - `get-freebusy` - Check availability across calendars
 - `list-colors` - List legacy event colors; with `calendarId`, also that calendar's event labels

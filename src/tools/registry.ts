@@ -19,6 +19,7 @@ import { DeleteEventHandler } from "../handlers/core/DeleteEventHandler.js";
 import { FreeBusyEventHandler } from "../handlers/core/FreeBusyEventHandler.js";
 import { GetCurrentTimeHandler } from "../handlers/core/GetCurrentTimeHandler.js";
 import { RespondToEventHandler } from "../handlers/core/RespondToEventHandler.js";
+import { CreateCalendarHandler } from "../handlers/core/CreateCalendarHandler.js";
 
 // ============================================================================
 // SHARED VALIDATION PATTERNS
@@ -353,6 +354,16 @@ export const ToolSchemas = {
     calendarId: z.string().optional().describe(
       "Calendar ID or name. When provided, also returns that calendar's event labels (custom colors) for use as eventLabelId."
     ),
+  }),
+
+  'create-calendar': z.object({
+    account: singleAccountSchema,
+    summary: z.string().min(1).describe("Title of the new calendar"),
+    description: z.string().optional().describe("Description of the calendar"),
+    timeZone: ianaTimeZone().optional().describe(
+      "Default time zone of the calendar as an IANA name (e.g., Europe/Berlin). Defaults to the account's time zone."
+    ),
+    location: z.string().optional().describe("Geographic location of the calendar as free-form text"),
   }),
 
   'create-event': z.object({
@@ -794,6 +805,7 @@ export type CreateEventInput = ToolInputs['create-event'];
 export type CreateEventsInput = ToolInputs['create-events'];
 export type UpdateEventInput = ToolInputs['update-event'];
 export type DeleteEventInput = ToolInputs['delete-event'];
+export type CreateCalendarInput = ToolInputs['create-calendar'];
 export type GetFreeBusyInput = ToolInputs['get-freebusy'];
 export type GetCurrentTimeInput = ToolInputs['get-current-time'];
 export type RespondToEventInput = ToolInputs['respond-to-event'];
@@ -955,6 +967,14 @@ export class ToolRegistry {
       annotations: READ_ONLY_ANNOTATIONS,
       schema: ToolSchemas['list-colors'],
       handler: ListColorsHandler
+    },
+    {
+      name: "create-calendar",
+      title: "Create Calendar",
+      description: "Create a new secondary calendar owned by the account. Returns the new calendarId for use with the event tools.",
+      annotations: WRITE_NON_DESTRUCTIVE_ANNOTATIONS,
+      schema: ToolSchemas['create-calendar'],
+      handler: CreateCalendarHandler
     },
     {
       name: "create-event",

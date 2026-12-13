@@ -289,6 +289,7 @@ Along with the normal capabilities you would expect for a calendar integration y
 | `create-events` | Create multiple events in one call with shared defaults (skips conflict detection) |
 | `update-event` | Update existing events, including setting or removing an event label |
 | `delete-event` | Delete events |
+| `create-calendar` | Create a new secondary calendar |
 | `respond-to-event` | Respond to event invitations (Accept, Decline, Maybe, No Response) |
 | `get-freebusy` | Check availability across calendars, including external calendars |
 | `get-current-time` | Get current date and time in calendar's timezone |
@@ -366,7 +367,7 @@ npx @cocal/google-calendar-mcp start --enable-tools list-events,create-event,get
 }
 ```
 
-**Available tool names:** `list-calendars`, `list-events`, `search-events`, `get-event`, `list-colors`, `create-event`, `create-events`, `update-event`, `delete-event`, `get-freebusy`, `get-current-time`, `respond-to-event`, `manage-accounts`
+**Available tool names:** `list-calendars`, `list-events`, `search-events`, `get-event`, `list-colors`, `create-event`, `create-events`, `update-event`, `delete-event`, `create-calendar`, `get-freebusy`, `get-current-time`, `respond-to-event`, `manage-accounts`
 
 **Note:** The `manage-accounts` tool is always available regardless of filtering, as it's needed for authentication management.
 

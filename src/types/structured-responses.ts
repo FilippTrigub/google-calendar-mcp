@@ -299,6 +299,18 @@ export interface UpdateEventResponse {
 }
 
 /**
+ * Response format for creating a calendar
+ */
+export interface CreateCalendarResponse {
+  calendarId: string;
+  summary: string;
+  description?: string;
+  timeZone?: string;
+  location?: string;
+  accountId: string;
+}
+
+/**
  * Response format for deleting an event
  */
 export interface DeleteEventResponse {

@@ -116,6 +116,7 @@ describe('Tool Filtering', () => {
       expect(toolNames).toContain('get-freebusy');
       expect(toolNames).toContain('list-colors');
       expect(toolNames).toContain('respond-to-event');
+      expect(toolNames).toContain('create-calendar');
     });
 
     it('should return an array', () => {
