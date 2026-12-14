@@ -329,6 +329,7 @@ CLI flags take precedence over environment variables. Malformed values (for exam
 | `GOOGLE_CALENDAR_MCP_TOKEN_PATH` |  | `$XDG_CONFIG_HOME/google-calendar-mcp/tokens.json` | Custom token storage location |
 | `XDG_CONFIG_HOME` |  | `~/.config` | Base config directory for token storage (ignored if GOOGLE_CALENDAR_MCP_TOKEN_PATH is set) |
 | `GOOGLE_ACCOUNT_MODE` |  | `normal` | Account nickname used for single-account operations and the `auth` command |
+| `GOOGLE_CALENDAR_MCP_SCOPES` |  | `calendar` | Comma-separated OAuth scopes requested at sign-in, e.g. `calendar.readonly,calendar.app.created` (Calendar scopes only; short names or full URLs). Re-run `auth` after changing it. |
 | `ENABLED_TOOLS` | `--enable-tools` | all tools | Comma-separated list of tools to expose (see Tool Filtering) |
 | `TRANSPORT` | `--transport` | `stdio` | Transport type: `stdio` or `http` |
 | `PORT` | `--port` | `3000` | HTTP transport port (1-65535) |

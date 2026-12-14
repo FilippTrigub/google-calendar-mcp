@@ -1,3 +1,4 @@
+import { getOAuthScopes } from '../config/AppConfig.js';
 import { OAuth2Client, CodeChallengeMethod } from 'google-auth-library';
 import { TokenManager } from './tokenManager.js';
 import crypto from 'crypto';
@@ -99,7 +100,7 @@ export class AuthServer {
     }
     return client.generateAuthUrl({
       access_type: 'offline',
-      scope: ['https://www.googleapis.com/auth/calendar'],
+      scope: getOAuthScopes(),
       prompt: 'consent',
       code_challenge_method: CodeChallengeMethod.S256,
       code_challenge: this.pendingAuthFlow.codeChallenge,

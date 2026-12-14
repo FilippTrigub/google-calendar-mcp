@@ -1,3 +1,4 @@
+import { getOAuthScopes } from '../config/AppConfig.js';
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import http from "http";
@@ -99,7 +100,7 @@ export class HttpTransportHandler {
     const state = this.oauthStates.issue(accountId, codeVerifier);
     return client.generateAuthUrl({
       access_type: 'offline',
-      scope: ['https://www.googleapis.com/auth/calendar'],
+      scope: getOAuthScopes(),
       prompt: 'consent',
       code_challenge_method: CodeChallengeMethod.S256,
       code_challenge: codeChallenge,

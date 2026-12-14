@@ -17,6 +17,7 @@
  * Token path and account mode resolution live in src/auth/paths.js because
  * scripts/account-manager.js imports that file directly under plain Node.
  */
+import { parseOAuthScopes } from '../auth/scopes.js';
 import * as path from 'path';
 import { getAccountMode, getSecureTokenPath } from '../auth/paths.js';
 
@@ -81,6 +82,7 @@ export const CONFIG_ENV_VARS: readonly EnvVarDoc[] = [
   { name: 'GOOGLE_CALENDAR_MCP_TOKEN_PATH', defaultValue: '`$XDG_CONFIG_HOME/google-calendar-mcp/tokens.json`', description: 'Custom token storage location' },
   { name: 'XDG_CONFIG_HOME', defaultValue: '`~/.config`', description: 'Base config directory for token storage (ignored if GOOGLE_CALENDAR_MCP_TOKEN_PATH is set)' },
   { name: 'GOOGLE_ACCOUNT_MODE', defaultValue: '`normal`', description: 'Account nickname used for single-account operations and the `auth` command' },
+  { name: 'GOOGLE_CALENDAR_MCP_SCOPES', defaultValue: '`calendar`', description: 'Comma-separated OAuth scopes requested at sign-in, e.g. `calendar.readonly,calendar.app.created` (Calendar scopes only; short names or full URLs)' },
   { name: 'ENABLED_TOOLS', cliFlag: '--enable-tools', defaultValue: 'all tools', description: 'Comma-separated list of tools to expose (see Tool Filtering)' },
   { name: 'TRANSPORT', cliFlag: '--transport', defaultValue: '`stdio`', description: 'Transport type: `stdio` or `http`' },
   { name: 'PORT', cliFlag: '--port', defaultValue: '`3000`', description: 'HTTP transport port (1-65535)' },
@@ -159,6 +161,18 @@ export const DEFAULT_API_ORIGIN = 'https://www.googleapis.com';
 export function getApiBaseUrl(env: Env = process.env): string {
   const raw = envValue(env, API_BASE_URL_ENV)?.trim();
   return raw ? parseBaseUrl(raw, API_BASE_URL_ENV) : DEFAULT_API_ORIGIN;
+}
+
+export const OAUTH_SCOPES_ENV = 'GOOGLE_CALENDAR_MCP_SCOPES';
+
+/**
+ * OAuth scopes to request at sign-in (GOOGLE_CALENDAR_MCP_SCOPES), defaulting to
+ * the full calendar scope. Read by the `auth` command, the manage-accounts tool
+ * and the HTTP transport's OAuth flow.
+ * @throws ConfigError for an empty list or a non-Calendar scope
+ */
+export function getOAuthScopes(env: Env = process.env): string[] {
+  return parseOAuthScopes(envValue(env, OAUTH_SCOPES_ENV));
 }
 
 export const OAUTH_REDIRECT_BASE_ENV = 'GOOGLE_OAUTH_REDIRECT_BASE';
